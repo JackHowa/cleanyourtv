@@ -1,6 +1,7 @@
 # Add-ons
 
-Small, optional Android TV apps that plug into the launcher as a **module card**, kept in this repo
+Small, optional Android TV apps that plug into the launcher as a **module card** (or through one of the
+other contracts in [`docs/modules.md`](../docs/modules.md)), kept in this repo
 so they are easy to find, build and review. The launcher in [`launcher/`](../launcher/) never
 depends on them: it is built, tested and size-checked without this folder, so an add-on can't make
 the core bigger or change how it behaves. You install an add-on only if you want it.
@@ -50,6 +51,8 @@ the core bigger or change how it behaves. You install an add-on only if you want
 | [Hindi Panchang](hindi-panchang/) | Offline Hindu Lunar Panchang and Vikram Samvat calendar with 12 monthly artworks, 3D Moon orbs, Tithi, festivals, Suvichar, bundled cities, and manual coordinates | [@anujmishra11](https://github.com/anujmishra11) | Hisense 65U8G (Android TV 10) | None | <img src="hindi-panchang/screenshot.jpg" width="240" alt="Hindi Panchang on a TV"> |
 | [Floating Clock](floating-clock/) | A minimalist floating `HH:mm.ss` clock screensaver and card: the first five digits float gently in place and drift slowly upward only across a carry, while the last second digit flows continuously upward as a swaying, fading stream over a subtle ambient glow, drawn live on the TV with no network | [@shirui-liu](https://github.com/shirui-liu) | TCL Google TV (TCL C02_2K_GLB, Android 9) | None | <img src="floating-clock/screenshot.jpg" width="240" alt="Floating Clock on a TV"> |
 | [Releases](releases/) | Your Sonarr and Radarr on one screen: what was added last, what is released today and what comes in the next 7 days, with a link to the download queue: each download with its progress and time left, and each blocked import with its reason | [@Pauwelz](https://github.com/Pauwelz) | Sony XR-55X90J (BRAVIA_VH2_EU), Google TV 12 | `INTERNET` (your Sonarr and Radarr only; the API keys stay in the app's own storage) | <img src="releases/screenshot.jpg" width="240" alt="Releases on a TV"> |
+| [Haunted](haunted/) | A Halloween screensaver (and a card that starts it): the theme's night photos crossfading, bats drifting across, a ghost floating up, a flickering jack-o'-lantern glow and a small clock, drawn on the TV with no network | CleanYourTV contributors | Not yet tested on a real TV | None | <img src="haunted/screenshot.jpg" width="240" alt="Haunted on a TV"> |
+| [TV Posters](posters/) | Real posters on the launcher's Continue watching row (`continue_watching`), fetched for it so the launcher stays offline | [@burnhamrobertp](https://github.com/burnhamrobertp) | TCL G10 (`G10_4K_US_NF`), Google TV 12 | `INTERNET` (the row's posters only) | <img src="posters/screenshot.jpg" width="240" alt="TV Posters: the Continue watching row with real posters on a TV"> |
 
 A widget, an info tile, a storage or smart-home card: if it can live as its own small app, it can live
 here. See the rules below.
