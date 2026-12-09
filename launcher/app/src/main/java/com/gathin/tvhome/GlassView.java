@@ -29,6 +29,18 @@ public class GlassView extends View {
     /** glass_style rim or halo: no sheen and no fill, only the crisp rim (and, for halo, a lighter outer glow). */
     private boolean flat;
     private boolean halo;
+    /** focus_glow: how far the outer glow reaches past the slab, in dp (6 by default). */
+    private static float glowDp = 6f;
+
+    /** focus_glow, in dp: 6 is the default; wider also strengthens a coloured glow. Set before the glass is laid out. */
+    static void setGlowDp(int dp) {
+        glowDp = Math.max(6, Math.min(40, dp));
+    }
+
+    /** The margin the glass view needs around the tile for its glow, in pixels. */
+    static float glowInset(float density) {
+        return glowDp * density;
+    }
 
     public GlassView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -83,16 +95,18 @@ public class GlassView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        float inset = 6f * density;   // room for the glow
+        float inset = glowDp * density;   // room for the glow (focus_glow)
         rect.set(inset, inset, getWidth() - inset, getHeight() - inset);
 
         // Outer glow: thin rings across the inset, each a little fainter, so it fades out smoothly. Three wide
         // strokes left visible bands once the glow took an app's colour at a stronger alpha. The hardware layer
         // caches the result, so the rings cost one draw, not one per frame of the spring.
         if (!flat || halo) {
-            int rings = 12;
+            int rings = Math.max(12, Math.round(glowDp * 2));
             float step = inset / rings;
             int alpha = flat ? glowAlpha / 2 : glowAlpha;
+            // A wider glow spreads the same light thinner, so give it more to read as a clear halo.
+            if (glowDp > 6f) alpha = Math.min(0xE0, Math.round(alpha * (1f + (glowDp - 6f) / 10f)));
             glow.setStrokeWidth(step + 0.5f);
             for (int i = 0; i < rings; i++) {
                 float o = step * (i + 0.5f);

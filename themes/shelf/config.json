@@ -15,5 +15,11 @@
   "advanced_effects": true,
   "glow_style": "horizon",
   "dock_band": false,
-  "dock_backdrop": "preview"
+  "dock_backdrop": "preview",
+  "focus_glow": 11,
+  "app_keys": [
+    "4062:com.netflix.ninja",
+    "4099:com.amazon.amazonvideo.livingroom",
+    "4065:com.google.android.youtube.tv"
+  ]
 }
