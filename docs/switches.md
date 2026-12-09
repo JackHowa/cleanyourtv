@@ -45,6 +45,7 @@ rule sit on its wanted list until a screenshot arrives.
 | `show_clock` | <img src="../themes/shelf/screenshot.jpg" width="320" alt="show_clock on a TV"> |
 | `cinematic_last_opened` | <img src="../themes/shelf/screenshot.jpg" width="320" alt="cinematic_last_opened false on a TV"> |
 | `continue_backdrop` | <img src="fork/home.jpg" width="320" alt="continue_backdrop heavy on a TV"> |
+| `continue_started_only` | <img src="fork/home.jpg" width="320" alt="continue_started_only on a TV"> |
 | `dock_backdrop` | <img src="fork/dock-preview.jpg" width="320" alt="dock_backdrop preview on a TV"> |
 | `focus_glow` | <img src="fork/focus-glow.jpg" width="320" alt="focus_glow on a TV"> |
 | `header_white` | <img src="switches/header_white.jpg" width="320" alt="header_white on a TV"> |

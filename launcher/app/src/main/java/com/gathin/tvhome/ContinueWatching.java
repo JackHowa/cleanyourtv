@@ -153,6 +153,7 @@ final class ContinueWatching {
         long now = System.currentTimeMillis();
         Map<String, Integer> perPackage = new TreeMap<>();
         boolean posterFetcher = hasPosterFetcher(context);
+        boolean startedOnly = context.getResources().getBoolean(R.bool.continue_started_only);
         // No selection: a caller without ACCESS_ALL_EPG_DATA gets a SecurityException when it passes one.
         try (Cursor c = cr.query(TvContract.WatchNextPrograms.CONTENT_URI, COLUMNS, null, null, null)) {
             if (c == null) {
@@ -175,6 +176,9 @@ final class ContinueWatching {
                 float progress = pos > 0 && dur > 0 ? (float) Math.min(1.0, (double) pos / dur) : -1f;
                 int type = (int) lng(c, TvContract.WatchNextPrograms.COLUMN_WATCH_NEXT_TYPE, -1);
                 if (type == TvContract.WatchNextPrograms.WATCH_NEXT_TYPE_CONTINUE && progress >= DONE_FRACTION) continue;
+                // continue_started_only: only what was actually started. Apps also file "next" episodes and "new" titles
+                // here (Peacock put an SNL episode in as "next" that was never watched).
+                if (startedOnly && type != TvContract.WatchNextPrograms.WATCH_NEXT_TYPE_CONTINUE) continue;
 
                 String poster = str(c, TvContract.WatchNextPrograms.COLUMN_POSTER_ART_URI);
                 String thumb = str(c, TvContract.WatchNextPrograms.COLUMN_THUMBNAIL_URI);
