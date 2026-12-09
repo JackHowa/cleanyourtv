@@ -43,6 +43,10 @@ rule sit on its wanted list until a screenshot arrives.
 | `top_bar_apps` | <img src="switches/top_bar_apps.jpg" width="320" alt="top_bar_apps on a TV"> |
 | `show_greeting` | <img src="switches/show_greeting.jpg" width="320" alt="show_greeting on a TV"> |
 | `show_clock` | <img src="../themes/shelf/screenshot.jpg" width="320" alt="show_clock on a TV"> |
+| `cinematic_last_opened` | <img src="../themes/shelf/screenshot.jpg" width="320" alt="cinematic_last_opened false on a TV"> |
+| `continue_backdrop` | <img src="fork/home.jpg" width="320" alt="continue_backdrop heavy on a TV"> |
+| `dock_backdrop` | <img src="fork/dock-preview.jpg" width="320" alt="dock_backdrop preview on a TV"> |
+| `focus_glow` | <img src="fork/focus-glow.jpg" width="320" alt="focus_glow on a TV"> |
 | `header_white` | <img src="switches/header_white.jpg" width="320" alt="header_white on a TV"> |
 | `clock_wallpaper` | <img src="switches/clock_wallpaper.jpg" width="320" alt="clock_wallpaper on a TV"> |
 | `clock_wallpaper_dim` | <img src="switches/clock_wallpaper.jpg" width="320" alt="clock_wallpaper_dim on a TV"> |
