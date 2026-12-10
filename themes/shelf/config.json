@@ -15,7 +15,7 @@
   "advanced_effects": true,
   "glow_style": "horizon",
   "dock_band": false,
-  "dock_backdrop": "preview",
+  "dock_backdrop": "app",
   "focus_glow": 11,
   "app_keys": [
     "4062:com.netflix.ninja",
